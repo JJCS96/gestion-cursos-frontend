@@ -1,0 +1,41 @@
+<div class="card shadow-sm p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Lista de cursos</h3>
+    <span class="badge bg-secondary">Total: {{ cursos.length }} ({{ totalActivos }} activos)</span>
+  </div>
+
+  <div class="alert alert-info mb-0" *ngIf="cursos.length === 0">
+    No hay cursos registrados.
+  </div>
+
+  <div class="table-responsive" *ngIf="cursos.length > 0">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Docente</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let curso of cursos">
+          <td>{{ curso.id }}</td>
+          <td>{{ curso.nombre }}</td>
+          <td>{{ curso.docente }}</td>
+          <td>
+            <span class="badge" [ngClass]="curso.activo ? 'bg-success' : 'bg-secondary'">
+              {{ curso.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" (click)="cambiarEstado(curso)">
+              Cambiar estado
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
